@@ -1,0 +1,73 @@
+<div class="usuarios-container">
+    <mat-card>
+        <mat-card-header>
+            <mat-card-title>
+                <mat-icon class="title-icon">people</mat-icon>
+                Gestión de Usuarios
+            </mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+            <div class="table-container">
+                <table mat-table [dataSource]="dataSource" class="usuarios-table">
+
+                    <ng-container matColumnDef="id">
+                        <th mat-header-cell *matHeaderCellDef> ID </th>
+                        <td mat-cell *matCellDef="let usuario"> {{usuario.id}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="nombre">
+                        <th mat-header-cell *matHeaderCellDef> Nombre </th>
+                        <td mat-cell *matCellDef="let usuario"> {{usuario.nombre}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="email">
+                        <th mat-header-cell *matHeaderCellDef> Email </th>
+                        <td mat-cell *matCellDef="let usuario"> {{usuario.email}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="rol">
+                        <th mat-header-cell *matHeaderCellDef> Rol </th>
+                        <td mat-cell *matCellDef="let usuario">
+                            <mat-chip [color]="getRolColor(usuario.rol)"
+                                [highlighted]="getRolColor(usuario.rol) !== ''">
+                                {{usuario.rol}}
+                            </mat-chip>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="fechaRegistro">
+                        <th mat-header-cell *matHeaderCellDef> Fecha de Registro </th>
+                        <td mat-cell *matCellDef="let usuario"> {{usuario.fechaRegistro | date:'dd/MM/yyyy'}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="estado">
+                        <th mat-header-cell *matHeaderCellDef> Estado </th>
+                        <td mat-cell *matCellDef="let usuario">
+                            <mat-chip [color]="getEstadoColor(usuario.estado)" highlighted>
+                                {{usuario.estado}}
+                            </mat-chip>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="acciones">
+                        <th mat-header-cell *matHeaderCellDef> Acciones </th>
+                        <td mat-cell *matCellDef="let usuario">
+                            <button mat-icon-button color="primary" (click)="verDetalles(usuario)"
+                                matTooltip="Ver detalles">
+                                <mat-icon>visibility</mat-icon>
+                            </button>
+                            <button mat-icon-button color="warn" (click)="eliminarUsuario(usuario)"
+                                matTooltip="Eliminar">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></tr>
+                </table>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</div>
